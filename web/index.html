@@ -3,176 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scanner Local Dashboard</title>
+  <title>Scanner SPA - Profissional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      color: #333;
+    /* (mesmos estilos anteriores, com pequenos ajustes) */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f0f2f5;
+      color: #1e293b;
     }
-    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-    
-    .header { 
-      text-align: center; 
-      color: white; 
-      margin-bottom: 30px;
-      padding: 20px;
+    .container { max-width: 1600px; margin:0 auto; padding:24px; }
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 20px;
+      padding: 32px 40px;
+      margin-bottom: 32px;
+      color: white;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
     }
-    .header h1 { font-size: 2.5em; margin-bottom: 10px; }
-    .header p { font-size: 1.1em; opacity: 0.9; }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 30px; }
-    @media (max-width: 1200px) { .grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
-
-    .card { 
-      background: white; 
-      border-radius: 12px; 
-      padding: 25px; 
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .header h1 { font-size:2.5rem; display:flex; align-items:center; gap:12px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: white;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .card h3 { color: #4a5568; margin-bottom: 20px; font-size: 1.3em; }
-
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; margin-bottom: 6px; font-weight: 500; color: #2d3748; }
-    .form-group input, .form-group select { 
-      width: 100%; padding: 12px; border: 2px solid #e2e8f0; 
-      border-radius: 8px; font-size: 16px; transition: border-color 0.3s;
+    .tab-btn {
+      flex: 1;
+      padding: 16px;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .form-group input:focus, .form-group select:focus { 
-      outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    .tab-btn.active {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(37,99,235,0.3);
     }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
 
-    .btn { 
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-      color: white; 
-      border: none; 
-      padding: 14px 24px; 
-      border-radius: 8px; 
-      font-size: 16px; 
-      font-weight: 600; 
-      cursor: pointer; 
-      transition: all 0.3s ease;
-      width: 100%; margin-bottom: 10px;
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-bottom: 32px;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102,126,234,0.4); }
-    .btn:active { transform: translateY(0); }
-    .btn-secondary { background: #718096; }
-    .btn-secondary:hover { box-shadow: 0 10px 25px rgba(113,128,150,0.4); }
+    @media (max-width:1024px) { .dashboard-grid { grid-template-columns:1fr; } }
 
-    .status { 
-      padding: 15px; 
-      border-radius: 8px; 
-      margin-top: 15px; 
-      font-family: 'Courier New', monospace; 
-      background: #f7fafc; 
-      border-left: 4px solid #667eea;
-      white-space: pre-wrap; 
-      max-height: 300px; 
-      overflow-y: auto;
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
+    .card h2 {
+      font-size:1.5rem;
+      margin-bottom:20px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border-bottom:2px solid #e2e8f0;
+      padding-bottom:12px;
+    }
+    .form-group { margin-bottom:20px; }
+    .form-group label {
+      display:block;
+      font-weight:500;
+      margin-bottom:6px;
+      color:#334155;
+    }
+    .form-group input, .form-group select {
+      width:100%;
+      padding:12px 16px;
+      border:1px solid #cbd5e1;
+      border-radius:12px;
+      font-size:1rem;
+      background:#f8fafc;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline:none;
+      border-color:#3b82f6;
+      box-shadow:0 0 0 3px rgba(59,130,246,0.2);
+      background:white;
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 24px;
+      border-radius:12px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      transition:all 0.2s;
+      width:100%;
+      margin-bottom:8px;
+    }
+    .btn-primary { background:#2563eb; color:white; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 15px -3px #2563eb80; }
+    .btn-secondary { background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; }
+    .btn-group { display:flex; gap:8px; }
+    .btn-group .btn { flex:1; }
 
-    .scan-list { max-height: 400px; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    th, td { padding: 12px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f7fafc; font-weight: 600; color: #4a5568; }
-    tr:hover { background: #f7fafc; }
-    .status-running { color: #38a169; font-weight: bold; }
-    .status-done { color: #2f855a; font-weight: bold; }
-    .status-error { color: #e53e3e; font-weight: bold; }
-
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-top: 20px; }
-    .stat-card { text-align: center; padding: 20px; background: linear-gradient(135deg, #48bb78, #38a169); color: white; border-radius: 10px; }
-    .stat-number { font-size: 2em; font-weight: bold; }
+    .log-panel {
+      background:#0f172a;
+      color:#a5f3fc;
+      font-family: monospace;
+      padding:16px;
+      border-radius:12px;
+      max-height:200px;
+      overflow-y:auto;
+      margin-top:20px;
+    }
+    .command-preview {
+      background:#0f172a;
+      color:#a5f3fc;
+      font-family: monospace;
+      padding:16px;
+      border-radius:12px;
+      margin:20px 0;
+      border-left:4px solid #3b82f6;
+    }
+    .help-box {
+      background:#e0f2fe;
+      border-left:4px solid #0284c7;
+      padding:16px;
+      border-radius:8px;
+      margin:16px 0;
+    }
+    .scan-table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:16px;
+    }
+    .scan-table th { text-align:left; padding:12px; background:#f8fafc; }
+    .scan-table td { padding:12px; border-bottom:1px solid #e2e8f0; }
+    .badge {
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:20px;
+      font-size:0.8rem;
+      font-weight:600;
+    }
+    .badge-pending { background:#f59e0b; color:white; }
+    .badge-running { background:#3b82f6; color:white; }
+    .badge-done { background:#10b981; color:white; }
+    .badge-error { background:#ef4444; color:white; }
+    .stats-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .stat-card {
+      background:linear-gradient(135deg,#1e293b,#0f172a);
+      color:white;
+      border-radius:16px;
+      padding:16px;
+      text-align:center;
+    }
+    .stat-value { font-size:2rem; font-weight:700; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>🔍 Scanner Local Dashboard</h1>
-      <p>Monitoramento e controle de scans de rede em tempo real</p>
+      <h1><i class="fas fa-shield-hal"></i> Scanner SPA</h1>
+      <p>Modo Livre ou Guiado – todos os recursos em um único painel</p>
     </div>
 
-    <div class="grid">
-      <!-- NOVO SCAN -->
-      <div class="card">
-        <h3>🚀 Novo Scan</h3>
-        <div class="form-group">
-          <label>Target</label>
-          <input id="target-input" type="text" value="192.168.1.0/24" placeholder="192.168.1.0/24">
-        </div>
-        <div class="form-group">
-          <label>Tipo de Scan</label>
-          <select id="scan-type">
-            <option value="syn">SYN Scan (-sS)</option>
-            <option value="tcp">TCP Connect (-sT)</option>
-            <option value="udp">UDP Scan (-sU)</option>
-            <option value="ping">Ping Sweep (-sn)</option>
-            <option value="aggressive">Aggressive (-A)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Portas</label>
-          <input id="ports-input" type="text" placeholder="80,443,22 ou 1-1024">
-        </div>
-        <div class="form-group">
-          <label>Timing</label>
-          <select id="timing">
-            <option value="">Padrão (T3)</option>
-            <option value="T0">T0 - Paranóico</option>
-            <option value="T1">T1 - Furtivo</option>
-            <option value="T2">T2 - Educado</option>
-            <option value="T4">T4 - Agressivo</option>
-            <option value="T5">T5 - Insano</option>
-          </select>
-        </div>
-        <button id="start-scan" class="btn">Iniciar Scan</button>
-      </div>
+    <!-- Abas -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="free"><i class="fas fa-pen"></i> Modo Livre</button>
+      <button class="tab-btn" data-tab="guided"><i class="fas fa-magic"></i> Modo Guiado</button>
+    </div>
 
-      <!-- CONTROLE DE SCAN -->
-      <div class="card">
-        <h3>⚙️ Controle</h3>
+    <!-- Conteúdo dinâmico: as abas serão preenchidas via JS -->
+    <div id="tab-free" class="tab-content active"></div>
+    <div id="tab-guided" class="tab-content"></div>
+
+    <!-- Componentes fixos que aparecem abaixo das abas -->
+    <div class="dashboard-grid">
+      <!-- Coluna esquerda: será ocupada pelo formulário ativo (já dentro da tab) -->
+      <!-- Coluna direita: visualização e WASM (fixos) -->
+      <div class="card" id="viewer-card">
+        <h2><i class="fas fa-eye"></i> Visualizar Scan</h2>
         <div class="form-group">
           <label>ID do Scan</label>
-          <input id="scan-id-input" type="number" placeholder="ex: 1, 2, 3">
+          <input type="number" id="scan-id-input" placeholder="ex: 1">
         </div>
-        <button id="refresh-list" class="btn btn-secondary">Lista de Scans</button>
-        <button id="check-status" class="btn btn-secondary">Status</button>
-        <button id="get-result" class="btn btn-secondary">Resultado</button>
-        <div id="daemon-output" class="status"></div>
-      </div>
-
-      <!-- WASM PROCESSAMENTO -->
-      <div class="card">
-        <h3>🧠 Análise WASM</h3>
-        <button id="process-result" class="btn">Processar Resultado</button>
-        <div id="wasm-output" class="status"></div>
-        <div id="stats-output" class="stats" style="display: none;">
-          <div class="stat-card">
-            <div class="stat-number" id="stat-hosts">-</div>
-            <div>Hosts</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number" id="stat-ports">-</div>
-            <div>Portas</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number" id="stat-score">-</div>
-            <div>Score</div>
-          </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="check-status"><i class="fas fa-info-circle"></i> Status</button>
+          <button class="btn btn-secondary" id="get-result"><i class="fas fa-file-alt"></i> Resultado</button>
         </div>
+        <div class="btn-group" style="margin-top:8px;">
+          <button class="btn btn-secondary" id="refresh-list"><i class="fas fa-sync-alt"></i> Listar Scans</button>
+          <button class="btn btn-success" id="process-result"><i class="fas fa-microchip"></i> Analisar (WASM)</button>
+        </div>
+        <div id="result-display" class="result-container" style="display:none;">
+          <h3 style="margin-bottom:12px;">Resultado</h3>
+          <div id="result-content"></div>
+        </div>
+        <div id="stats-output" class="stats-grid" style="display:none;">
+          <div class="stat-card"><div class="stat-value" id="stat-hosts">0</div><div>Hosts</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-ports">0</div><div>Portas</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-score">0</div><div>Score</div></div>
+        </div>
+        <div class="log-panel" id="daemon-output"></div>
+        <div class="log-panel" id="wasm-output"></div>
       </div>
     </div>
 
-    <!-- LISTA DE SCANS -->
+    <!-- Lista de Scans (fixa) -->
     <div class="card">
-      <h3>📋 Scans Ativos</h3>
-      <button id="refresh-list-bottom" class="btn" style="width: auto; margin-bottom: 20px;">Atualizar</button>
-      <div id="scan-list" class="scan-list"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2><i class="fas fa-list"></i> Scans Ativos</h2>
+        <button class="btn btn-secondary" id="refresh-list-bottom" style="width:auto;"><i class="fas fa-sync-alt"></i> Atualizar</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="scan-table">
+          <thead><tr><th>ID</th><th>Alvo</th><th>Tipo</th><th>Portas</th><th>Timing</th><th>Estado</th><th>Início</th><th>Ações</th></tr></thead>
+          <tbody id="scan-list"></tbody>
+        </table>
+        <div id="scan-list-empty" style="text-align:center; padding:40px; color:#64748b;">Nenhum scan encontrado.</div>
+      </div>
     </div>
   </div>
 

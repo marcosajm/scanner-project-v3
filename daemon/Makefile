@@ -1,16 +1,18 @@
-CC=gcc
-CFLAGS=-Wall -Wextra -g -O0 -pthread
+CC = gcc
+CFLAGS = -Wall -Wextra -g -O0 -pthread
+SRCS = main.c http.c scan.c parsers.c
+OBJS = $(SRCS:.c=.o)
+TARGET = scanner-daemon
 
-OBJS=main.o http.o scan.o
+all: $(TARGET)
 
-all: scanner-daemon
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
 
-scanner-daemon: $(OBJS)
-	$(CC) $(CFLAGS) -o scanner-daemon $(OBJS)
-
-main.o: main.c http.h scan.h
-http.o: http.c http.h scan.h
-scan.o: scan.c scan.h
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f scanner-daemon $(OBJS)
+	rm -f $(TARGET) *.o
+
+.PHONY: all clean

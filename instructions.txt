@@ -1,0 +1,22 @@
+🧪 COMO USAR
+
+bash
+# 1. Torna executável
+chmod +x install.sh uninstall.sh
+
+# 2. Instala (5 minutos)
+sudo ./install.sh
+
+# 3. Testa
+curl http://localhost:8080/scan/list
+
+🎯 O QUE O INSTALADOR FAZ
+
+✅ Dependências: gcc, make, nmap, nginx, jq
+✅ Compila: Otimizado (-O2 -j$(nproc))
+✅ Sistema: systemd service + user dedicado
+✅ Web: NGINX reverse proxy + static files
+✅ Segurança: Permissões corretas, chown
+✅ Desinstalação: uninstall.sh limpa tudo
+
+Resultado: Scanner rodando em background, acessível via localhost:8080 ou scanner.local!** 🎉

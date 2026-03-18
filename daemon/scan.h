@@ -30,4 +30,6 @@ int scan_get(int id, scan_job_t *out);
 const char *scan_get_result_json(int id);
 char *scan_list_jobs_json(void);
 
+extern scan_job_t current_job_debug;
+
 #endif
