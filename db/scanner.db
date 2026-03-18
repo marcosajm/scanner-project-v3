@@ -1,0 +1,13 @@
+CREATE TABLE scans (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  target TEXT NOT NULL,
+  state TEXT NOT NULL,
+  start_time INTEGER,
+  end_time INTEGER
+);
+
+CREATE TABLE results (
+  scan_id INTEGER PRIMARY KEY,
+  json TEXT,
+  FOREIGN KEY(scan_id) REFERENCES scans(id) ON DELETE CASCADE
+);
